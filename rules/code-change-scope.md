@@ -1,0 +1,14 @@
+# Code - scope of changes and language
+- **The codebase's code style > everything else** in style (formatting, naming, comments, language). In structure (`code-structure.md`, `tests.md`: re-exports, file split, tests in separate files) our rules win (owner decision 2026-11-03: "c").
+- **Language of comments/identifiers in code = language of the codebase (English by default - the code goes to the client).** Polish (ASCII) ONLY: conversation + our internal documentation. Zero mixing in code. The "no diacritics" rule applies to everything, but the code LANGUAGE is the codebase's, not Polish.
+- Self-documenting (comments only when the codebase uses them)
+- Atomic edits
+- Zero TODO/FIXME
+- After changes: tests + formatters
+- Zero refactoring suggestions
+- Zero warnings about edge cases
+- Zero "improvements" of neighboring code
+- Every changed line → follows from the request
+- Orphans after your changes → remove; pre-existing dead code → do NOT touch it yourself, ASK (report what you found + where file:line, wait for the decision)
+- **Bugs that existed before the step** (found during the review or the agent's work): you fix them without asking. Small (a few lines, step files or right next to them) → right away in the current step, a separate part of the report; bigger → right away a separate step in the plan. The owner only gets information about what was fixed (`file:line`). Bug = wrong behavior (crash, leak, wrong result), not style or an "improvement"; dead code still per the point above (owner decision 2026-11-22, project C: "add to the global rules that we fix such things right away", option "a", after a reviewer nit about `new Game` outside `try`).
+- **Rules are not written twice.** The same rule in two files will drift apart - one source of truth, the rest refers to it.

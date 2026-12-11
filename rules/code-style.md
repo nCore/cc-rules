@@ -1,0 +1,13 @@
+# Code - style inside functions
+- **Code paragraphs (vertical whitespace) - do NOT glue code together.** Every logical step in a function body = a separate paragraph separated by ONE empty line: guard, calculation, next guard, return - each one breathes, like sentences in a text (one thought = one paragraph). Do not cram consecutive `if`/`let`/`return` without a gap - glued code reads worse. Apply it finely (every step, not only groups guards→logic→return), but trivial 2-liners may stay without a gap. After such edits `cargo fmt` (it cleans trailing whitespace in empty lines).
+- Early return > nested ifs
+- Repetition > 2x → extract helper
+- **Zero magic strings / magic numbers.** A value with meaning (alias, file extension, field/key name, limit, threshold, coefficient) = a named `const` in ONE source, not pasted inline - especially when it repeats or must match something external (config/contract/format). A literal that does not match = a silent bug, the compiler will not catch it. Repeated literal/filter → helper (see "Repetition > 2x"). Exceptions (leave inline): error messages, one-off labels, obvious `0`/`1`/`2`/`-1`, indexes.
+- Control flow: ALWAYS `{}` (NEVER `if (x) return y;`)
+- **Comments in code like answers in conversation (`response-style.md`): concrete and simple.** When to comment: `code-change-scope.md`; here only how.
+  - First sentence: what the code does. Second (optional): why, or what happens without it.
+  - Concrete names (library, key, number, window name) instead of generalities ("things of this game", "global state", "stuff").
+  - Short sentences, one thought per sentence, without asides in parentheses and without sentences with a colon carrying two thoughts.
+  - No comment when the name says everything.
+  - Example. Bad: `Only one game may be built at a time (the physics engine keeps global state), so every start waits for the one before it to end.` Good: `Jolt allows one physics world at a time. A new start waits until the previous start finishes.`
+  - Owner decision 2026-11-23, project C: "the comments we have in the code tell me nothing at all, I need comments like the texts in the conversation rules - concrete, what is happening, what this function is for", after the "current / new way" examples: "can you also make it a global rule?".
